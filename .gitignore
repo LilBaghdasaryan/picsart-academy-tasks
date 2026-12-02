@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Generated IP data
+sort-ip-addresses/data/*.txt
+sort-ip-addresses/chunks/*.bin
+sort-ip-addresses/sorted.txt
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

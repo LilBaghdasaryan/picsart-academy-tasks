@@ -1,0 +1,16 @@
+{
+  "name": "sort-ip-addresses",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "generate": "node ipaddresses.js",
+    "chunks": "node index.js",
+    "merge": "node merge.js",
+    "start": "node index.js && node merge.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
