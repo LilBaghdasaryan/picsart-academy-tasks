@@ -89,7 +89,7 @@ async function mergeFiles() {
 
       const minValue = currentValues[minIndex]
 
-      //6. Գրել ամենափոքր IP հասցեն
+      //6. Read smallest IP address
 
       const ip = numberToIp(minValue)
       console.log(ip)
