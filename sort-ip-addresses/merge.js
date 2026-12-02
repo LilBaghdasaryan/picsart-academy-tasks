@@ -3,7 +3,7 @@ const path = require('node:path')
 
 const { numberToIp } = require('./utility')
 
-// 1. Կարդալ մեկ թիվ binary ֆայլից
+// 1. Read one number from binary file
 
 async function readNumber(file, position) {
   const buffer = Buffer.alloc(4)
@@ -30,7 +30,7 @@ async function readNumber(file, position) {
   return buffer.readUInt32LE(0)
 }
 
-// 2. Գտնել ամենափոքր թվի ինդեքսը
+// 2. Find mimimum index
 
 function findMinIndex(values) {
   let minIndex = -1
@@ -48,7 +48,7 @@ function findMinIndex(values) {
   return minIndex
 }
 
-// 3. Միավորել բոլոր ֆայլերը
+// 3. Combine all files
 
 async function mergeFiles() {
   const chunksDir = path.join(__dirname, 'chunks')
@@ -62,8 +62,8 @@ async function mergeFiles() {
   const outputFile = await fs.open(path.join(__dirname, 'sorted.txt'), 'w')
 
   try {
-    // 4. Բացել բոլոր chunk-երը
-    // և կարդալ յուրաքանչյուրի առաջին թիվը
+    // 4. Open all chunks and read first number each
+    // of them
 
     for (const name of fileNames) {
       if (!/^chunk_\d+\.bin$/.test(name)) continue
@@ -80,7 +80,7 @@ async function mergeFiles() {
       positions.push(4)
     }
 
-    // 5. Հիմնական Merge ցիկլը
+    // 5. Main Merge cycle
 
     while (true) {
       const minIndex = findMinIndex(currentValues)
@@ -89,28 +89,28 @@ async function mergeFiles() {
 
       const minValue = currentValues[minIndex]
 
-      // Գրել ամենափոքր IP հասցեն
+      //6. Գրել ամենափոքր IP հասցեն
 
       const ip = numberToIp(minValue)
       console.log(ip)
 
       await outputFile.writeFile(ip + '\n')
 
-      // Նույն ֆայլից կարդալ հաջորդ թիվը
+      //7. Read next number from the same file
 
       currentValues[minIndex] = await readNumber(
         files[minIndex],
         positions[minIndex],
       )
 
-      // Թարմացնել ընթերցման դիրքը
+      //8. Update reading position
 
       positions[minIndex] += 4
     }
 
     console.log('Merge completed successfully!')
   } finally {
-    // 6. Փակել բոլոր բացված ֆայլերը
+    // 9. Close all open files
 
     await Promise.all([
       ...files.map((file) => file.close()),
