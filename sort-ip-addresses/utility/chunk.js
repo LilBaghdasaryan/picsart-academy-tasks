@@ -10,7 +10,7 @@ async function saveChunk(chunk, count, chunkIndex) {
 
   const filePath = path.join(
     __dirname,
-    '.',
+    '..',
     'chunks',
     `chunk_${chunkIndex}.bin`,
   )

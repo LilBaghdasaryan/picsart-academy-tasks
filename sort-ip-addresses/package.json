@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "generate": "node ipaddresses.js",
+    "generate": "node generateIp.js",
     "chunks": "node index.js",
     "merge": "node merge.js",
     "start": "node index.js && node merge.js"
